@@ -20,7 +20,7 @@
         --format json \
         "${IMAGE_NAME}-unverified" \
         --output "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.json" \
-        "${IMAGE_NAME}-unverified" 2>&1 | tee "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.log"
+        "${IMAGE_NAME}-unverified" 2>&1 | tee -a "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.log"
 
     # Convert JSON to GitLab template format (if you still want GitLab Security Dashboard integration)
     - |
