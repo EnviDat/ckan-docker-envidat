@@ -51,7 +51,7 @@
   artifacts:
     when: always
     reports:
-      container_scanning: $SHORT_NAME-imgscan.json
+      container_scanning: $SHORT_NAME-imgscan.gitlab.json
     paths:
       - $SHORT_NAME-imgscan.log
 
