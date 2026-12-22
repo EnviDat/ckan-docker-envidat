@@ -20,8 +20,6 @@
         "${IMAGE_NAME}-unverified" \
         --output "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.json" \
       | tee "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.log"
-    - ls -lah "$CI_PROJECT_DIR"
-    - cat "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.json"
 
 
     # Convert JSON to GitLab template format (if you still want GitLab Security Dashboard integration)
@@ -43,6 +41,7 @@
         echo "✅ No CRITICAL vulnerabilities found."
       fi
     
+    - ls -lah "$CI_PROJECT_DIR"
   cache:
     key: trivy-cache
     paths:
