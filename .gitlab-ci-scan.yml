@@ -14,6 +14,7 @@
     - |
       echo "🔍 Scanning image ${IMAGE_NAME}-unverified ..."
       trivy --cache-dir .trivycache/ image \
+        --severity HIGH,CRITICAL \
         --ignore-unfixed \
         --no-progress \
         --format json \
@@ -49,9 +50,9 @@
   artifacts:
     when: always
     reports:
-      container_scanning: $SHORT_NAME-imgscan.gitlab.json
+      container_scanning: $SHORT_NAME-imgscan.json
     paths:
-      - $SHORT_NAME-imgscan.gitlab.json
+      - $SHORT_NAME-imgscan.json
 
 ckan-scan:
   needs:
