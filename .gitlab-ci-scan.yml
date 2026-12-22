@@ -41,7 +41,6 @@
         echo "✅ No CRITICAL vulnerabilities found."
       fi
     
-    - ls -lah "$CI_PROJECT_DIR"
   cache:
     key: trivy-cache
     paths:
@@ -52,7 +51,7 @@
     reports:
       container_scanning: $SHORT_NAME-imgscan.gitlab.json
     paths:
-      - $SHORT_NAME-imgscan.log
+      - $SHORT_NAME-imgscan.gitlab.json
 
 ckan-scan:
   needs:
