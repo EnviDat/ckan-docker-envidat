@@ -12,15 +12,17 @@
     - time trivy --cache-dir .trivycache/ image --download-db-only --no-progress
     # Single scan → JSON only
     - |
-      echo "🔍 Scanning image ${IMAGE_NAME}-unverified ..." \
-        | tee "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.log"
+      echo "🔍 Scanning image ${IMAGE_NAME}-unverified ..."
       trivy --cache-dir .trivycache/ image \
         --ignore-unfixed \
         --no-progress \
         --format json \
         "${IMAGE_NAME}-unverified" \
         --output "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.json" \
-        "${IMAGE_NAME}-unverified" 2>&1 | tee -a "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.log"
+      | tee "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.log"
+    - ls -lah "$CI_PROJECT_DIR"
+    - cat "$CI_PROJECT_DIR/$SHORT_NAME-imgscan.json"
+
 
     # Convert JSON to GitLab template format (if you still want GitLab Security Dashboard integration)
     - |
