@@ -39,6 +39,9 @@
       else
         echo "✅ No CRITICAL vulnerabilities found."
       fi
+    
+    - ls -lh "$CI_PROJECT_DIR/ckan-imgscan.json"
+
   cache:
     key: trivy-cache
     paths:
