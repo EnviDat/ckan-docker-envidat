@@ -47,8 +47,7 @@ RUN pip install -e git+https://gitlabext.wsl.ch/EnviDat/ckan_extensions/ckanext-
 RUN chown -R ckan:ckan-sys /srv/app/
 
 # interoperability
-RUN pip install cgi
-RUN pip install -e git+https://gitlabext.wsl.ch/EnviDat/ckan_extensions/ckanext-interoperability.git@0.1.1#egg=ckanext_interoperability
+RUN pip install -e git+https://gitlabext.wsl.ch/EnviDat/ckan_extensions/ckanext-interoperability.git@0.1.2#egg=ckanext_interoperability
 
 ########################################################################################
 # Copy custom initialization scripts
