@@ -1,4 +1,4 @@
-FROM ckan/ckan-base:2.11.4
+FROM ckan/ckan-base:2.11.8
 
 # Install any extensions needed by your CKAN instance
 # See Dockerfile for more details and examples
@@ -12,6 +12,8 @@ RUN apt-get update && apt-get install -y \
     libxslt1-dev \
     libgeos-dev \
     && rm -rf /var/lib/apt/lists/*
+
+RUN pip install "setuptools==81.0.0"
 
 # passwordless_api
 RUN pip install -e git+https://gitlabext.wsl.ch/EnviDat/ckan_extensions/ckanext-passwordless_api.git@1.1.11#egg=ckanext-passwordless_api
