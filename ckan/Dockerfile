@@ -5,12 +5,13 @@ FROM ckan/ckan-base:2.12.2
 
 USER root
 
-# Install packages needed by official ckanext-scheming extension
+# Install git and packages needed by official ckanext-scheming extension
 RUN apt-get update && apt-get install -y \
     gosu \
     libxml2-dev \
     libxslt1-dev \
     libgeos-dev \
+    git \
     && rm -rf /var/lib/apt/lists/*
 
 # passwordless_api
