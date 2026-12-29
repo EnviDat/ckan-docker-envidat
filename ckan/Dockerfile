@@ -27,7 +27,7 @@ RUN pip install -e git+https://github.com/ckan/ckanext-hierarchy.git@v1.2.2#egg=
 RUN pip install -e git+https://gitlabext.wsl.ch/EnviDat/ckan_extensions/ckanext-envidat_theme.git@2.0.0#egg=ckanext-envidat_theme
 
 # spatial (has snippets used by ckanext-envidat_theme)
-RUN pip install -e git+https://github.com/ckan/ckanext-spatial.git@v2.3.1#egg=ckanext-spatial
+RUN pip install -e git+https://github.com/ckan/ckanext-spatial.git@v2.3.3#egg=ckanext-spatial
 RUN pip install -r /srv/app/src/ckanext-spatial/requirements.txt
 
 # composite (used by "datacite_dataset.json" in ckanext-envidat_theme)
