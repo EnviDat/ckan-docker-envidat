@@ -43,7 +43,7 @@ RUN pip install -e git+https://gitlabext.wsl.ch/EnviDat/ckan_extensions/ckanext-
 RUN pip install -r /srv/app/src/ckanext-cloudstorage/requirements.txt
 
 # blind_review
-RUN pip install -e git+https://gitlabext.wsl.ch/EnviDat/ckan_extensions/ckanext-blind_review.git@2.0.0#egg=ckanext_blind_review
+RUN pip install -e git+https://gitlabext.wsl.ch/EnviDat/ckan_extensions/ckanext-blind_review.git@2.0.1#egg=ckanext_blind_review
 RUN chown -R ckan:ckan-sys /srv/app/
 
 # interoperability
