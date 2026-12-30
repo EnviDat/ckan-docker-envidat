@@ -12,6 +12,7 @@ RUN apt-get update && apt-get install -y \
     libxslt1-dev \
     libgeos-dev \
     git \
+    wget \
     && rm -rf /var/lib/apt/lists/*
 
 # passwordless_api
